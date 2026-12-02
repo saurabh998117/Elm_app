@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Leave applications</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{admin/fragments :: nav}"></div>
+<main class="container">
+    <header class="page-header"><div><p class="eyebrow">LEAVE</p><h1>Applications</h1><p>Monitor requests. Approval decisions remain with managers.</p></div></header>
+    <section class="panel">
+        <form class="filter-form" th:action="@{/admin/leave-applications}" method="get">
+            <label>Status
+                <select name="status">
+                    <option value="">All statuses</option>
+                    <option th:each="status : ${statuses}" th:value="${status}" th:text="${status}"
+                            th:selected="${status == selectedStatus}"></option>
+                </select>
+            </label>
+            <label>Employee
+                <select name="employeeId">
+                    <option value="">All employees</option>
+                    <option th:each="employee : ${employees}" th:value="${employee.employee.id}"
+                            th:text="${employee.employee.fullName}"
+                            th:selected="${employee.employee.id == selectedEmployeeId}"></option>
+                </select>
+            </label>
+            <label>Leave type
+                <select name="leaveTypeId">
+                    <option value="">All leave types</option>
+                    <option th:each="leaveType : ${leaveTypes}" th:value="${leaveType.id}"
+                            th:text="${leaveType.name}"
+                            th:selected="${leaveType.id == selectedLeaveTypeId}"></option>
+                </select>
+            </label>
+            <button class="button button-primary" type="submit">Filter</button>
+            <a class="button button-secondary" th:href="@{/admin/leave-applications}">Clear</a>
+        </form>
+    </section>
+    <section class="panel table-wrap">
+        <table>
+            <thead><tr><th>Employee</th><th>Leave type</th><th>Dates</th><th>Applied</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="leaveRequest : ${leaveApplications}">
+                <td th:text="${leaveRequest.employee.fullName}"></td>
+                <td th:text="${leaveRequest.leaveType.name}"></td>
+                <td><span th:text="${leaveRequest.startDate}"></span> – <span th:text="${leaveRequest.endDate}"></span></td>
+                <td th:text="${leaveRequest.appliedAt}"></td>
+                <td><span class="badge" th:classappend="${' badge-' + #strings.toLowerCase(leaveRequest.status)}"
+                          th:text="${leaveRequest.status}"></span></td>
+                <td><a class="button button-small button-secondary" th:href="@{/admin/leave-applications/{id}(id=${leaveRequest.id})}">Details</a></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(leaveApplications)}"><td colspan="6" class="empty">No applications match these filters.</td></tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

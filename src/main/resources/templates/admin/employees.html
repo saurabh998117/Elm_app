@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Employees</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{admin/fragments :: nav}"></div>
+<main class="container">
+    <header class="page-header">
+        <div><p class="eyebrow">PEOPLE</p><h1>Employees</h1><p>Manage employee accounts and manager assignments.</p></div>
+        <a class="button button-primary" th:href="@{/admin/employees/new}">Add employee</a>
+    </header>
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <section class="panel table-wrap">
+        <table>
+            <thead>
+            <tr><th>Employee</th><th>Code</th><th>Department</th><th>Designation</th><th>Joining date</th><th>Manager</th><th>Account</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="account : ${employees}">
+                <td><strong th:text="${account.employee.fullName}"></strong><small th:text="${account.employee.email}"></small></td>
+                <td th:text="${account.employee.employeeCode}"></td>
+                <td th:text="${account.employee.department ?: '—'}"></td>
+                <td th:text="${account.employee.designation ?: '—'}"></td>
+                <td th:text="${account.employee.joiningDate}"></td>
+                <td th:text="${account.employee.manager != null ? account.employee.manager.fullName : 'Unassigned'}"></td>
+                <td th:text="${account.username}"></td>
+                <td class="actions">
+                    <a class="button button-small button-secondary" th:href="@{/admin/employees/{id}/edit(id=${account.employee.id})}">Edit</a>
+                    <form th:action="@{/admin/employees/{id}/delete(id=${account.employee.id})}" method="post"
+                          onsubmit="return confirm('Delete this employee account? This is blocked when leave history or reports exist.');">
+                        <button class="button button-small button-danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(employees)}"><td colspan="8" class="empty">No employee accounts found.</td></tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

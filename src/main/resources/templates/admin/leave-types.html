@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Leave types</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{admin/fragments :: nav}"></div>
+<main class="container">
+    <header class="page-header"><div><p class="eyebrow">LEAVE CONFIGURATION</p><h1>Leave types</h1><p>Existing leave requests keep their leave type when it is deactivated.</p></div>
+        <a class="button button-primary" th:href="@{/admin/leave-types/new}">Add leave type</a>
+    </header>
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <section class="panel table-wrap">
+        <table>
+            <thead><tr><th>Name</th><th>Description</th><th>Maximum days</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+            <tr th:each="leaveType : ${leaveTypes}">
+                <td th:text="${leaveType.name}"></td>
+                <td th:text="${leaveType.description ?: '—'}"></td>
+                <td th:text="${leaveType.maxDays}"></td>
+                <td><span class="badge" th:classappend="${leaveType.active ? ' badge-active' : ' badge-inactive'}"
+                          th:text="${leaveType.active ? 'Active' : 'Inactive'}"></span></td>
+                <td class="actions">
+                    <a class="button button-small button-secondary" th:href="@{/admin/leave-types/{id}/edit(id=${leaveType.id})}">Edit</a>
+                    <form th:action="@{/admin/leave-types/{id}/toggle(id=${leaveType.id})}" method="post">
+                        <button class="button button-small button-outline" type="submit"
+                                th:text="${leaveType.active ? 'Deactivate' : 'Activate'}"></button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(leaveTypes)}"><td colspan="5" class="empty">No leave types yet.</td></tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

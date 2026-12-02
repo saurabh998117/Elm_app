@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="nav" class="nav">
+    <a class="brand" th:href="@{/admin}">Leave Admin</a>
+    <div class="nav-links">
+        <a th:href="@{/admin/employees}">Employees</a>
+        <a th:href="@{/admin/managers}">Managers</a>
+        <a th:href="@{/admin/departments}">Departments</a>
+        <a th:href="@{/admin/leave-types}">Leave types</a>
+        <a th:href="@{/admin/leave-applications}">Applications</a>
+    </div>
+    <form th:action="@{/admin/logout}" method="post">
+        <button class="button button-outline" type="submit">Log out</button>
+    </form>
+</nav>
+</body>
+</html>

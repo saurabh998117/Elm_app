@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${leaveTypeId == null ? 'Add leave type' : 'Edit leave type'}">Leave type</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{admin/fragments :: nav}"></div>
+<main class="container narrow">
+    <header class="page-header"><div><p class="eyebrow">LEAVE CONFIGURATION</p><h1 th:text="${leaveTypeId == null ? 'Add leave type' : 'Edit leave type'}"></h1></div></header>
+    <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <form class="panel form-grid" th:object="${leaveTypeForm}"
+          th:action="@{${formAction}}" method="post">
+        <div class="alert alert-error form-validation" th:if="${#fields.hasErrors('*')}">
+            <p th:each="error : ${#fields.errors('*')}" th:text="${error}"></p>
+        </div>
+        <label>Name<input type="text" th:field="*{name}" required maxlength="100"></label>
+        <label>Description<textarea th:field="*{description}" rows="4" maxlength="500"></textarea></label>
+        <label>Maximum allowed days<input type="number" th:field="*{maxDays}" required min="1"></label>
+        <label class="checkbox-label"><input type="checkbox" th:field="*{active}"> Active</label>
+        <div class="form-actions">
+            <a class="button button-secondary" th:href="@{/admin/leave-types}">Cancel</a>
+            <button class="button button-primary" type="submit">Save leave type</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>

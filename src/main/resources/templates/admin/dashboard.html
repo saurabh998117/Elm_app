@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{admin/fragments :: nav}"></div>
+<main class="container">
+    <header class="page-header">
+        <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h1>Dashboard</h1>
+            <p>Welcome, <span th:text="${session.employeeName}">Admin</span>.</p>
+        </div>
+    </header>
+    <section class="stats-grid">
+        <article class="stat-card"><span>Employees</span><strong th:text="${stats.employees}">0</strong></article>
+        <article class="stat-card"><span>Managers</span><strong th:text="${stats.managers}">0</strong></article>
+        <article class="stat-card"><span>Leave applications</span><strong th:text="${stats.leaveApplications}">0</strong></article>
+        <article class="stat-card status-pending"><span>Pending</span><strong th:text="${stats.pendingLeaves}">0</strong></article>
+        <article class="stat-card status-approved"><span>Approved</span><strong th:text="${stats.approvedLeaves}">0</strong></article>
+        <article class="stat-card status-rejected"><span>Rejected</span><strong th:text="${stats.rejectedLeaves}">0</strong></article>
+    </section>
+    <section class="panel">
+        <h2>Management</h2>
+        <div class="quick-links">
+            <a th:href="@{/admin/employees}">Manage employees <span>→</span></a>
+            <a th:href="@{/admin/managers}">Manager assignments <span>→</span></a>
+            <a th:href="@{/admin/departments}">Manage departments <span>→</span></a>
+            <a th:href="@{/admin/leave-types}">Manage leave types <span>→</span></a>
+            <a th:href="@{/admin/leave-applications}">Review applications <span>→</span></a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

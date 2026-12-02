@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Departments</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{admin/fragments :: nav}"></div>
+<main class="container">
+    <header class="page-header"><div><p class="eyebrow">ORGANIZATION</p><h1>Departments</h1><p>Department records are managed separately from the current employee text field.</p></div>
+        <a class="button button-primary" th:href="@{/admin/departments/new}">Add department</a>
+    </header>
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <section class="panel table-wrap">
+        <table>
+            <thead><tr><th>Name</th><th>Description</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+            <tr th:each="department : ${departments}">
+                <td th:text="${department.name}"></td>
+                <td th:text="${department.description ?: '—'}"></td>
+                <td><span class="badge" th:classappend="${department.active ? ' badge-active' : ' badge-inactive'}"
+                          th:text="${department.active ? 'Active' : 'Inactive'}"></span></td>
+                <td class="actions">
+                    <a class="button button-small button-secondary" th:href="@{/admin/departments/{id}/edit(id=${department.id})}">Edit</a>
+                    <form th:action="@{/admin/departments/{id}/toggle(id=${department.id})}" method="post">
+                        <button class="button button-small button-outline" type="submit"
+                                th:text="${department.active ? 'Deactivate' : 'Activate'}"></button>
+                    </form>
+                    <form th:action="@{/admin/departments/{id}/delete(id=${department.id})}" method="post"
+                          onsubmit="return confirm('Delete this department?');">
+                        <button class="button button-small button-danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(departments)}"><td colspan="4" class="empty">No departments yet.</td></tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>
