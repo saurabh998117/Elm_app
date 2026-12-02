@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #243b55;
+            margin-bottom: 25px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .value {
+            color: #222;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 18px;
+            background: #243b55;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>My Profile</h2>
+
+    <div class="field">
+        <span class="label">Employee ID</span>
+        <span class="value" th:text="${employee.employeeCode}"></span>
+    </div>
+
+    <div class="field">
+        <span class="label">Full Name</span>
+        <span class="value" th:text="${employee.fullName}"></span>
+    </div>
+
+    <div class="field">
+        <span class="label">Email</span>
+        <span class="value" th:text="${employee.email}"></span>
+    </div>
+
+    <div class="field">
+        <span class="label">Department</span>
+        <span class="value" th:text="${employee.department}"></span>
+    </div>
+
+    <div class="field">
+        <span class="label">Designation</span>
+        <span class="value" th:text="${employee.designation}"></span>
+    </div>
+
+    <div class="field">
+        <span class="label">Joining Date</span>
+        <span class="value" th:text="${employee.joiningDate}"></span>
+    </div>
+
+    <a th:href="@{/dashboard}" class="back">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
