@@ -11,3 +11,4 @@ A web-based leave management application built using Spring Boot and PostgreSQL.
 ## Modules
 - Employee Module
 - Manager Module# Elm_app
+- Admin Module
