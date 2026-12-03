@@ -17,6 +17,32 @@ public interface LeaveRequestRepository extends JpaRepository<LeaveRequest, Long
 
     List<LeaveRequest> findByEmployee_IdOrderByAppliedAtDesc(Long employeeId);
 
+    long countByStatus(LeaveStatus status);
+
+    boolean existsByEmployee_Id(Long employeeId);
+
+    @Query("""
+            select request from LeaveRequest request
+            join fetch request.employee employee
+            join fetch request.leaveType leaveType
+            where (:status is null or request.status = :status)
+              and (:employeeId is null or employee.id = :employeeId)
+              and (:leaveTypeId is null or leaveType.id = :leaveTypeId)
+            order by request.appliedAt desc
+            """)
+    List<LeaveRequest> search(
+            @Param("status") LeaveStatus status,
+            @Param("employeeId") Long employeeId,
+            @Param("leaveTypeId") Long leaveTypeId);
+
+    @Query("""
+            select request from LeaveRequest request
+            join fetch request.employee
+            join fetch request.leaveType
+            where request.id = :id
+            """)
+    Optional<LeaveRequest> findDetailedById(@Param("id") Long id);
+
     long countByEmployee_Manager_IdAndStatus(Long managerId, LeaveStatus status);
 
     @Query("""

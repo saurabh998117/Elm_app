@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${employeeId == null ? 'Add employee' : 'Edit employee'}">Employee</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{admin/fragments :: nav}"></div>
+<main class="container narrow">
+    <header class="page-header"><div><p class="eyebrow">PEOPLE</p><h1 th:text="${employeeId == null ? 'Add employee' : 'Edit employee'}"></h1></div></header>
+    <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <form class="panel form-grid" th:object="${employeeForm}"
+          th:action="@{${formAction}}" method="post">
+        <div class="alert alert-error form-validation" th:if="${#fields.hasErrors('*')}">
+            <p th:each="error : ${#fields.errors('*')}" th:text="${error}"></p>
+        </div>
+        <label>Full name<input type="text" th:field="*{fullName}" required maxlength="100"></label>
+        <label>Email<input type="email" th:field="*{email}" required maxlength="255"></label>
+        <label>Username<input type="text" th:field="*{username}" required maxlength="100"></label>
+        <label>Password
+            <input type="password" th:field="*{password}" th:required="${employeeId == null}"
+                   autocomplete="new-password" maxlength="100">
+            <small th:if="${employeeId != null}">Leave blank to keep the current password.</small>
+        </label>
+        <label>Department
+            <select th:field="*{department}">
+                <option value="">Not assigned</option>
+                <option th:each="department : ${departments}" th:value="${department.name}"
+                        th:text="${department.name}"></option>
+            </select>
+        </label>
+        <label>Designation<input type="text" th:field="*{designation}" maxlength="100"></label>
+        <label>Joining date<input type="date" th:field="*{joiningDate}" required></label>
+        <label>Manager
+            <select th:field="*{managerId}">
+                <option value="">Unassigned</option>
+                <option th:each="manager : ${managers}" th:value="${manager.employee.id}"
+                        th:text="${manager.employee.fullName}"></option>
+            </select>
+        </label>
+        <div class="form-actions">
+            <a class="button button-secondary" th:href="@{/admin/employees}">Cancel</a>
+            <button class="button button-primary" type="submit">Save employee</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>

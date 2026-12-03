@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Leave application details</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{admin/fragments :: nav}"></div>
+<main class="container narrow">
+    <header class="page-header">
+        <div><p class="eyebrow">LEAVE APPLICATION</p><h1>Request #<span th:text="${leaveApplication.id}"></span></h1></div>
+        <a class="button button-secondary" th:href="@{/admin/leave-applications}">Back to applications</a>
+    </header>
+    <section class="panel detail-grid">
+        <div><span class="detail-label">Employee</span><strong th:text="${leaveApplication.employee.fullName}"></strong></div>
+        <div><span class="detail-label">Email</span><strong th:text="${leaveApplication.employee.email}"></strong></div>
+        <div><span class="detail-label">Leave type</span><strong th:text="${leaveApplication.leaveType.name}"></strong></div>
+        <div><span class="detail-label">Status</span><strong th:text="${leaveApplication.status}"></strong></div>
+        <div><span class="detail-label">Start date</span><strong th:text="${leaveApplication.startDate}"></strong></div>
+        <div><span class="detail-label">End date</span><strong th:text="${leaveApplication.endDate}"></strong></div>
+        <div><span class="detail-label">Applied at</span><strong th:text="${leaveApplication.appliedAt}"></strong></div>
+        <div><span class="detail-label">Manager remarks</span><strong th:text="${leaveApplication.managerRemarks ?: '—'}"></strong></div>
+        <div class="detail-wide"><span class="detail-label">Reason</span><p th:text="${leaveApplication.reason}"></p></div>
+    </section>
+</main>
+</body>
+</html>
