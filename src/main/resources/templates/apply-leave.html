@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apply for Leave</title>
+    <link rel="stylesheet" th:href="@{/css/navigation.css}">
 
     <style>
         body {
@@ -82,19 +83,13 @@
             border-radius: 5px;
         }
 
-        .back {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-            text-decoration: none;
-            color: #2563eb;
-        }
     </style>
 </head>
 
 <body>
 
 <div class="container">
+    <a class="back-home" th:href="@{/}">Back to Home</a>
 
     <h2>Apply for Leave</h2>
 
@@ -162,10 +157,6 @@
         <button type="submit">Submit Application</button>
 
     </form>
-
-    <a class="back" th:href="@{/dashboard}">
-        Back to Dashboard
-    </a>
 
 </div>
 

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manager Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/navigation.css}">
     <style>
         body {
             margin: 0;
@@ -98,6 +99,8 @@
 </div>
 
 <div class="container">
+    <a class="back-home" th:href="@{/}">Back to Home</a>
+
     <div class="welcome">
         <h2>Welcome, <span th:text="${managerName}"></span></h2>
         <p>Review assigned employees and leave requests from this dashboard.</p>
