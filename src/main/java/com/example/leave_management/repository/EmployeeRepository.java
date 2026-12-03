@@ -27,6 +27,8 @@ public interface EmployeeRepository
 
     List<Employee> findByManager_IdOrderByFullNameAsc(Long managerId);
 
+    List<Employee> findByManager_Id(Long managerId);
+
     boolean existsByManager_Id(Long managerId);
 
     long countByManager_Id(Long managerId);

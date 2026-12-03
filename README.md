@@ -2,6 +2,12 @@
 
 A Spring Boot and PostgreSQL application for employee leave management.
 
+## Modules
+
+- Employee Module
+- Manager Module
+- Admin Module
+
 ## Technology
 
 - Java 21
