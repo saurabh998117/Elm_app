@@ -113,6 +113,14 @@ public class AdminManagementService {
     }
 
     @Transactional
+    public void assignManager(Long employeeId, Long managerId) {
+        User user = employeeAccount(employeeId);
+        Employee employee = user.getEmployee();
+        employee.setManager(resolveManager(managerId, employeeId));
+        employeeRepository.save(employee);
+    }
+
+    @Transactional
     public void deleteEmployee(Long employeeId) {
         User user = employeeAccount(employeeId);
         if (leaveRequestRepository.existsByEmployee_Id(employeeId)) {

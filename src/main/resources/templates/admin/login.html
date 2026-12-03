@@ -10,6 +10,9 @@
 <main class="login-card">
     <h1>Administrator login</h1>
     <p>Sign in with an account that has the ADMIN role.</p>
+    <div class="alert" style="background: #eef2ff; color: #2d3a8c; font-size: 13px;">
+        <strong>Demo Credentials:</strong> Username: <code>admin</code> | Password: <code>admin123</code>
+    </div>
     <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
     <form th:action="@{/admin/login}" method="post">
         <label for="username">Username</label>

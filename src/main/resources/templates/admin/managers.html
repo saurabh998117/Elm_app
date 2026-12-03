@@ -9,7 +9,30 @@
 <body>
 <div th:replace="~{admin/fragments :: nav}"></div>
 <main class="container">
-    <header class="page-header"><div><p class="eyebrow">PEOPLE</p><h1>Manager assignments</h1><p>Review employees currently assigned to each manager.</p></div></header>
+    <header class="page-header"><div><p class="eyebrow">PEOPLE</p><h1>Manager assignments</h1><p>Review and manually assign employees to managers.</p></div></header>
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <section class="panel" th:if="${!#lists.isEmpty(managers) and !#lists.isEmpty(employees)}">
+        <h2>Assign manager to employee</h2>
+        <form class="filter-form" th:action="@{/admin/managers/assign}" method="post">
+            <input type="hidden" name="redirectTo" value="/admin/managers">
+            <label>Employee
+                <select name="employeeId" required>
+                    <option value="">Select employee</option>
+                    <option th:each="emp : ${employees}" th:value="${emp.employee.id}"
+                            th:text="${emp.employee.fullName + (emp.employee.manager != null ? ' (Current: ' + emp.employee.manager.fullName + ')' : ' (Unassigned)')}"></option>
+                </select>
+            </label>
+            <label>Manager
+                <select name="managerId">
+                    <option value="">Unassigned</option>
+                    <option th:each="mgr : ${managers}" th:value="${mgr.employee.id}"
+                            th:text="${mgr.employee.fullName}"></option>
+                </select>
+            </label>
+            <button class="button button-primary" type="submit">Assign manager</button>
+        </form>
+    </section>
     <section class="manager-grid">
         <article class="panel manager-card" th:each="manager : ${managers}">
             <div class="manager-heading">
@@ -19,8 +42,16 @@
             <h3>Assigned employees</h3>
             <ul class="report-list">
                 <li th:each="employee : ${reportsByManager[manager.employee.id]}">
-                    <span th:text="${employee.employee.fullName}"></span>
-                    <small th:text="${employee.employee.department ?: 'Department not set'}"></small>
+                    <div>
+                        <span th:text="${employee.employee.fullName}"></span>
+                        <small th:text="${employee.employee.department ?: 'Department not set'}" style="display:block; text-align:left;"></small>
+                    </div>
+                    <form th:action="@{/admin/managers/assign}" method="post" style="margin:0;">
+                        <input type="hidden" name="employeeId" th:value="${employee.employee.id}">
+                        <input type="hidden" name="managerId" value="">
+                        <input type="hidden" name="redirectTo" value="/admin/managers">
+                        <button class="button button-small button-danger" type="submit">Unassign</button>
+                    </form>
                 </li>
                 <li class="empty" th:if="${#lists.isEmpty(reportsByManager[manager.employee.id])}">No employees assigned.</li>
             </ul>
