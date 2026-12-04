@@ -27,7 +27,19 @@
                 <td th:text="${account.employee.department ?: '—'}"></td>
                 <td th:text="${account.employee.designation ?: '—'}"></td>
                 <td th:text="${account.employee.joiningDate}"></td>
-                <td th:text="${account.employee.manager != null ? account.employee.manager.fullName : 'Unassigned'}"></td>
+                <td>
+                    <form class="actions" th:action="@{/admin/managers/assign}" method="post">
+                        <input type="hidden" name="employeeId" th:value="${account.employee.id}">
+                        <input type="hidden" name="redirectTo" value="/admin/employees">
+                        <select name="managerId" aria-label="Manager" style="min-width: 140px; padding: 6px 8px; font-size: 13px;">
+                            <option value="" th:selected="${account.employee.manager == null}">Unassigned</option>
+                            <option th:each="mgr : ${managers}" th:value="${mgr.employee.id}"
+                                    th:text="${mgr.employee.fullName}"
+                                    th:selected="${account.employee.manager != null and account.employee.manager.id == mgr.employee.id}"></option>
+                        </select>
+                        <button class="button button-small button-primary" type="submit">Assign</button>
+                    </form>
+                </td>
                 <td th:text="${account.username}"></td>
                 <td class="actions">
                     <a class="button button-small button-secondary" th:href="@{/admin/employees/{id}/edit(id=${account.employee.id})}">Edit</a>

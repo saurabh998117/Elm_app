@@ -35,6 +35,7 @@ public class AdminController {
     @GetMapping("/employees")
     public String employees(Model model) {
         model.addAttribute("employees", adminService.employeeAccounts());
+        model.addAttribute("managers", adminService.managerAccounts());
         return "admin/employees";
     }
 
@@ -335,8 +336,26 @@ public class AdminController {
                     .toList());
         }
         model.addAttribute("managers", managers);
+        model.addAttribute("employees", employees);
         model.addAttribute("reportsByManager", reportsByManager);
         return "admin/managers";
+    }
+
+    @PostMapping("/managers/assign")
+    public String assignManager(
+            @RequestParam Long employeeId,
+            @RequestParam(required = false) Long managerId,
+            @RequestParam(defaultValue = "/admin/managers") String redirectTo,
+            RedirectAttributes redirectAttributes) {
+        try {
+            adminService.assignManager(employeeId, managerId);
+            redirectAttributes.addFlashAttribute("successMessage",
+                    managerId == null ? "Manager unassigned." : "Manager assigned.");
+        } catch (IllegalArgumentException exception) {
+            redirectAttributes.addFlashAttribute("errorMessage", exception.getMessage());
+        }
+        String target = "/admin/employees".equals(redirectTo) ? "/admin/employees" : "/admin/managers";
+        return "redirect:" + target;
     }
 
     private void addEmployeeFormOptions(Model model) {
